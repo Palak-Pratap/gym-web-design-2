@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEAST MODE | Elite Fitness Club</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #c5ff00;
+    --black: #080a08;
+    --grey: #171a16;
+    --white: #f5f5f0;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+header {
+    background: #090b09;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid #292d25;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-left: 22px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.hero {
+    min-height: 670px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.25)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(65px, 10vw, 115px);
+    line-height: .98;
+    margin: 25px 0;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: #c5c5c5;
+    max-width: 450px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #090b09;
+    padding: 16px 28px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--green);
+    color: #090b09;
+    text-align: center;
+    padding: 30px 5%;
+}
+
+.stats h2 {
+    font-family: 'Oswald';
+    font-size: 35px;
+}
+
+.stats p {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section {
+    padding: 90px 8%;
+}
+
+.heading {
+    margin-bottom: 45px;
+}
+
+.heading.center {
+    text-align: center;
+}
+
+.heading h2 {
+    font-family: 'Oswald';
+    font-size: clamp(36px, 5vw, 55px);
+    text-transform: uppercase;
+    margin-top: 12px;
+}
+
+.heading h2 span {
+    color: var(--green);
+}
+
+.heading p {
+    color: #92968f;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+}
+
+.about h2 {
+    font-family: 'Oswald';
+    font-size: 48px;
+    margin: 15px 0;
+    line-height: 1.1;
+}
+
+.about h2 span {
+    color: var(--green);
+}
+
+.about p {
+    color: #a6aaa2;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.workouts {
+    background: var(--grey);
+}
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.workout-card {
+    background: #101310;
+    border-bottom: 3px solid var(--green);
+    transition: .3s;
+    overflow: hidden;
+}
+
+.workout-card:hover {
+    transform: translateY(-8px);
+}
+
+.workout-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.workout-card h3 {
+    font-family: 'Oswald';
+    font-size: 23px;
+    padding: 20px 20px 8px;
+}
+
+.workout-card p {
+    padding: 0 20px 22px;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.plan {
+    background: #171a16;
+    border: 1px solid #30352b;
+    padding: 35px 23px;
+    text-align: center;
+    transition: .3s;
+}
+
+.plan:hover {
+    border-color: var(--green);
+    transform: translateY(-6px);
+}
+
+.plan.featured {
+    border: 2px solid var(--green);
+}
+
+.plan h3 {
+    font-family: 'Oswald';
+    font-size: 27px;
+}
+
+.price {
+    color: var(--green);
+    font-size: 35px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.plan p {
+    color: #aaa;
+    font-size: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #30352b;
+}
+
+.trainers {
+    background: var(--grey);
+}
+
+.trainer-card {
+    background: #101310;
+    text-align: center;
+}
+
+.trainer-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.trainer-card h3 {
+    font-family: 'Oswald';
+    padding: 16px 0 5px;
+    font-size: 22px;
+}
+
+.trainer-card p {
+    color: var(--green);
+    font-size: 11px;
+    padding-bottom: 20px;
+}
+
+.banner {
+    text-align: center;
+    padding: 100px 8%;
+    background:
+    linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.9)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1400') center/cover;
+}
+
+.banner h2 {
+    font-family: 'Oswald';
+    font-size: clamp(40px, 7vw, 70px);
+}
+
+.banner h2 span {
+    color: var(--green);
+}
+
+.banner p {
+    color: #ccc;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+footer {
+    background: #050605;
+    border-top: 1px solid #252a20;
+    padding: 35px 8%;
+    text-align: center;
+    color: #888;
+    font-size: 11px;
+    line-height: 2.5;
+}
+
+footer span {
+    color: var(--green);
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .about,
+    .workout-grid,
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .about img {
+        height: 350px;
+    }
+
+    .stats h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BEAST<span>MODE.</span></div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#workouts">WORKOUTS</a>
+        <a href="#plans">PLANS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO THE NEW ERA OF FITNESS</div>
+        <h1>NO PAIN.<br><span>NO LIMITS.</span></h1>
+        <p>
+        Your body can stand almost anything.
+        It's your mind you have to convince.
+        Train with purpose. Become unstoppable.
+        </p>
+        <a href="#plans" class="btn">DISCOVER MEMBERSHIP →</a>
+    </div>
+</section>
+
+<div class="stats">
+    <div>
+        <h2>100%</h2>
+        <p>COMMITMENT</p>
+    </div>
+    <div>
+        <h2>365</h2>
+        <p>DAYS OF FITNESS</p>
+    </div>
+    <div>
+        <h2>1</h2>
+        <p>STRONGER YOU</p>
+    </div>
+</div>
+
+<section class="section" id="about">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900" alt="Fitness workout">
+
+        <div>
+            <div class="tag">ABOUT BEAST MODE</div>
+            <h2>BUILT FOR<br><span>THE STRONG.</span></h2>
+            <p>
+            Welcome to Beast Mode Elite Fitness Club.
+            A space designed for people who believe
+            in discipline, consistency and progress.
+            Experience powerful workouts, modern
+            equipment and an energetic environment.
+            </p>
+            <a href="#workouts" class="btn">EXPLORE MORE</a>
+        </div>
+    </div>
+</section>
+
+<section class="section workouts" id="workouts">
+    <div class="heading center">
+        <div class="tag">TRAIN DIFFERENT</div>
+        <h2>OUR <span>WORKOUTS</span></h2>
+        <p>Find your strength. Push your limits.</p>
+    </div>
+
+    <div class="workout-grid">
+
+        <div class="workout-card">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700" alt="Strength training">
+            <h3>STRENGTH TRAINING</h3>
+            <p>Build strength and improve your performance.</p>
+        </div>
+
+        <div class="workout-card">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700" alt="Gym training">
+            <h3>WEIGHT TRAINING</h3>
+            <p>Challenge yourself with focused workouts.</p>
+        </div>
+
+        <div class="workout-card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700" alt="Fitness training">
+            <h3>CARDIO & FITNESS</h3>
+            <p>Improve stamina and build healthy habits.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="plans">
+    <div class="heading center">
+        <div class="tag">INVEST IN YOURSELF</div>
+        <h2>MEMBERSHIP <span>PLANS</span></h2>
+        <p>Choose the plan that fits your fitness journey.</p>
+    </div>
+
+    <div class="plans">
+        <div class="plan">
+            <h3>STARTER</h3>
+            <div class="price">₹999</div>
+            <p>1 Month Access</p>
+            <p>Gym Equipment</p>
+            <p>Basic Training</p>
+            <a href="#contact" class="btn">JOIN NOW</a>
+        </div>
+
+        <div class="plan featured">
+            <h3>PRO</h3>
+            <div class="price">₹2499</div>
+            <p>3 Month Access</p>
+            <p>All Gym Equipment</p>
+            <p>Trainer Guidance</p>
+            <a href="#contact" class="btn">JOIN NOW</a>
+        </div>
+
+        <div class="plan">
+            <h3>ELITE</h3>
+            <div class="price">₹4499</div>
+            <p>6 Month Access</p>
+            <p>All Gym Equipment</p>
+            <p>Personal Guidance</p>
+            <a href="#contact" class="btn">JOIN NOW</a>
+        </div>
+    </div>
+</section>
+
+<section class="section trainers">
+    <div class="heading center">
+        <div class="tag">MEET THE TEAM</div>
+        <h2>OUR <span>TRAINERS</span></h2>
+    </div>
+
+    <div class="workout-grid">
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=700" alt="Fitness coach">
+            <h3>FITNESS COACH</h3>
+            <p>Strength Specialist</p>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700" alt="Personal trainer">
+            <h3>PERSONAL COACH</h3>
+            <p>Fitness Specialist</p>
+        </div>
+
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700" alt="Gym trainer">
+            <h3>FITNESS EXPERT</h3>
+            <p>Workout Specialist</p>
+        </div>
+    </div>
+</section>
+
+<section class="banner">
+    <div class="tag">YOUR TIME IS NOW</div>
+    <h2>STOP WISHING.<br><span>START TRAINING.</span></h2>
+    <p>Every rep brings you one step closer to your goal.</p>
+    <a href="#contact" class="btn">LET'S GET STARTED</a>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="tag">TAKE THE FIRST STEP</div>
+    <h2 style="font-family:Oswald;font-size:45px;margin:15px 0;">
+        JOIN THE MOVEMENT.
+    </h2>
+    <p>Address: Your City, India</p>
+    <p>Opening Hours: 6 AM – 10 PM (Demo)</p>
+    <p>Phone: 9876543210 (Demo)</p>
+    <a href="mailto:hello@example.com" class="btn">CONTACT US</a>
+</section>
+
+<footer>
+    <h2 style="font-family:Oswald;color:white;">BEAST<span>MODE.</span></h2>
+    <p>DISCIPLINE. STRENGTH. CONSISTENCY.</p>
+    <p>© 2026 BEAST MODE FITNESS | DEMO WEBSITE</p>
+</footer>
+
+</body>
+</html>
